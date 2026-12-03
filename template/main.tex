@@ -1,0 +1,44 @@
+% main.tex — корневой файл выпускной квалификационной работы.
+% Компилятор: XeLaTeX (latexmk -xelatex main.tex; в Overleaf: Menu > Compiler).
+%
+% Вариант без переносов слов для текстовой версии (docx для проверки на объём
+% заимствований) собирается из файла main-text.tex.
+\documentclass{mtuci-vkr}
+
+\input{thesis-info}   % направление, тема, автор, руководитель, год
+\input{sources}       % описания источников
+\graphicspath{{figures/}}
+\usepackage{tikz}     % только для примера схемы в разделе 2
+\usetikzlibrary{positioning, arrows.meta}
+
+\begin{document}
+
+% --- Листы до содержания -----------------------------------------------------
+% Порядок листов в переплёте: титульный лист (с. 1), объёмное задание (с. 2),
+% отзыв руководителя (с. 3), аннотация (с. 4), содержание (с. 5).
+% Задание и отзыв — подписанные бумажные листы. В электронную версию
+% вставляются их сканы: достаточно положить файлы в каталог scans/.
+\vkrscan{scans/title.pdf}{\input{frontmatter/title}}
+\vkrscan{scans/assignment.pdf}{}
+\vkrscan{scans/review.pdf}{}
+\input{frontmatter/annotation}
+
+\tableofcontents
+
+% --- Основной текст ----------------------------------------------------------
+\input{chapters/introduction}
+\input{chapters/chapter-1-domain-analysis}
+\input{chapters/chapter-2-methodology}
+\input{chapters/chapter-3-development}
+\input{chapters/chapter-4-testing}
+\input{chapters/conclusion}
+
+% --- Список использованных источников ---------------------------------------
+\vkrprintsources
+
+% --- Приложения --------------------------------------------------------------
+\appendix
+\input{appendices/appendix-a-source-code}
+\input{appendices/appendix-b-supplementary}
+
+\end{document}

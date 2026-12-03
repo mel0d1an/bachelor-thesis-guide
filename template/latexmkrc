@@ -1,0 +1,5 @@
+# Настройки latexmk: сборка XeLaTeX.
+# В Overleaf компилятор дополнительно выбирается в Menu > Compiler > XeLaTeX.
+$pdf_mode = 5;
+$xelatex = 'xelatex -interaction=nonstopmode -file-line-error %O %S';
+@default_files = ('main.tex');

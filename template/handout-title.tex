@@ -1,0 +1,44 @@
+% Титульный лист раздаточного материала (презентации) по бланку деканата
+% (forms/document-templates.docx). Собирается отдельно:
+%   latexmk -xelatex handout-title.tex
+% Сведения берутся из thesis-info.tex; число страниц указывается ниже.
+\documentclass{mtuci-vkr}
+\input{thesis-info}
+\newcommand\handoutpages{15}  % объём раздаточного материала, страниц
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \small\vkrministry
+\end{center}
+
+\vspace{8mm}
+\noindent
+\begin{minipage}{55mm}
+  \small\raggedright
+  Утверждаю\\
+  Зав. кафедрой\\[3bp]
+  \vkrline{50mm}\\
+  «\vkrline{8mm}» \vkrline{24mm} \vkryear~г.
+\end{minipage}
+
+\vspace{30mm}
+\begin{center}
+  Раздаточный материал к выпускной квалификационной работе\\
+  студента \vkrauthorgenitive, гр.~\vkrgroup, на тему\\[6bp]
+  \parbox{135mm}{\centering\vkrtitle}\\[6bp]
+  объём \handoutpages~страниц
+\end{center}
+
+\vspace{16mm}
+\noindent\hspace{20mm}%
+\begin{tabular}{@{}l@{\hspace{8mm}}l@{\hspace{5mm}}l@{}}
+  Студент      & \vkrline{36mm} & \vkrauthorshort \\[8bp]
+  Руководитель & \vkrline{36mm} & \vkrsupervisor  \\
+\end{tabular}
+
+\vfill
+\begin{center}
+  \vkrcity\ \vkryear
+\end{center}
+\end{document}

@@ -1,0 +1,58 @@
+# Проверка репозитория: ссылки и структура, сборка LaTeX-шаблона.
+# Внутренние ссылки, якоря, структура и сборка шаблона блокирующие;
+# внешние http(s)-ссылки неблокирующие (сторонние сайты могут отказывать
+# автоматическим запросам).
+name: check
+
+on: [push, pull_request]
+
+jobs:
+  links-and-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Внутренние ссылки, якоря и структура
+        run: python scripts/check_links.py
+
+      - name: Внешние ссылки (неблокирующе)
+        run: python scripts/check_links.py --external
+        continue-on-error: true
+
+  template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Times New Roman в образе нет: класс использует метрически совместимый
+      # Liberation Serif, поэтому разбивка на страницы совпадает с основной.
+      - name: Установка TeX Live и шрифтов
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-xetex texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-lang-cyrillic texlive-fonts-recommended \
+            latexmk fonts-liberation
+
+      - name: Сборка шаблона (XeLaTeX)
+        working-directory: template
+        run: latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Образец короче настоящей работы, поэтому объём и число источников
+      # проверяются в режиме черновика (предупреждения, а не ошибки).
+      - name: Проверка собранного шаблона
+        run: python scripts/check_thesis.py --draft
+
+      - name: Сохранение PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-pdf
+          path: template/main.pdf

@@ -1,0 +1,49 @@
+# Операционные системы и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Временные файлы офисных приложений
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.~lock.*#
+*.tmp
+
+# Вспомогательные файлы LaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# Результаты сборки шаблона
+template/main.pdf
+template/main-text.pdf
+template/main-text.docx
+template/handout-title.pdf
+
+# Сканы подписанных листов содержат подписи и личные данные
+template/scans/*
+!template/scans/.gitkeep

@@ -1,0 +1,4 @@
+# Зависимости сценария pdf_to_docx.py.
+# Сценарии check_links.py и check_thesis.py используют только стандартную библиотеку.
+pymupdf>=1.23
+python-docx>=1.1

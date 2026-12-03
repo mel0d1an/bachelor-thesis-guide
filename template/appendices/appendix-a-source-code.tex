@@ -1,0 +1,13 @@
+% Приложение А. Рекомендации: guide/11-appendices.md.
+% После команды \appendix каждая \chapter оформляется как приложение:
+% «Приложение А» по центру, заголовок на следующей строке.
+\chapter{Исходный текст модуля учёта заявок}
+\label{app:source}
+
+Тексты программ приводятся в приложениях и подключаются из файлов командой
+\verb|\lstinputlisting|, чтобы текст в записке совпадал с работающей
+программой. На каждое приложение даётся ссылка в основном тексте.
+
+\lstinputlisting[language=Python,
+  caption={Модуль учёта заявок \texttt{ticket\_service.py}},
+  label={lst:ticket-service}]{listings/ticket_service.py}
