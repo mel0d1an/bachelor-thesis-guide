@@ -84,36 +84,39 @@
 
 %% Для кириллицы семейства задаются явно (\cyrillicfont...): polyglossia
 %% не у всех шрифтов распознаёт кириллицу автоматически.
+%% Свойство Ligatures=TeX (тире из --- и --) задаётся основному шрифту и шрифту
+%% без засечек; моноширинному оно не задаётся, чтобы в листингах дефисы
+%% и кавычки печатались как набраны.
 \newcommand\vkr@setfamily[4]{#1{#3}[#4]\newfontfamily#2{#3}[#4]}
 
 \IfFontExistsTF{Times New Roman}{%
-  \vkr@setfamily\setmainfont\cyrillicfont{Times New Roman}{}%
+  \vkr@setfamily\setmainfont\cyrillicfont{Times New Roman}{Ligatures=TeX}%
 }{\IfFontExistsTF{Liberation Serif}{%
-  \vkr@setfamily\setmainfont\cyrillicfont{Liberation Serif}{}%
+  \vkr@setfamily\setmainfont\cyrillicfont{Liberation Serif}{Ligatures=TeX}%
 }{\IfFontExistsTF{XITS-Regular.otf}{%
   \ClassWarningNoLine{mtuci-vkr}{Шрифт Times New Roman не найден, использован XITS}%
-  \vkr@setfamily\setmainfont\cyrillicfont{XITS}{Extension=.otf,
+  \vkr@setfamily\setmainfont\cyrillicfont{XITS}{Ligatures=TeX, Extension=.otf,
     UprightFont=*-Regular, BoldFont=*-Bold,
     ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic}%
 }{%
   \ClassWarningNoLine{mtuci-vkr}{Шрифт Times New Roman не найден, использован CMU Serif}%
   \IfFontExistsTF{cmunrm.otf}{%
-    \vkr@setfamily\setmainfont\cyrillicfont{cmunrm.otf}{BoldFont=cmunbx.otf,
+    \vkr@setfamily\setmainfont\cyrillicfont{cmunrm.otf}{Ligatures=TeX, BoldFont=cmunbx.otf,
       ItalicFont=cmunti.otf, BoldItalicFont=cmunbi.otf}%
   }{%
-    \vkr@setfamily\setmainfont\cyrillicfont{CMU Serif}{}%
+    \vkr@setfamily\setmainfont\cyrillicfont{CMU Serif}{Ligatures=TeX}%
   }%
 }}}
 
 \IfFontExistsTF{Arial}{%
-  \vkr@setfamily\setsansfont\cyrillicfontsf{Arial}{}%
+  \vkr@setfamily\setsansfont\cyrillicfontsf{Arial}{Ligatures=TeX}%
 }{\IfFontExistsTF{Liberation Sans}{%
-  \vkr@setfamily\setsansfont\cyrillicfontsf{Liberation Sans}{}%
+  \vkr@setfamily\setsansfont\cyrillicfontsf{Liberation Sans}{Ligatures=TeX}%
 }{\IfFontExistsTF{cmunss.otf}{%
-  \vkr@setfamily\setsansfont\cyrillicfontsf{cmunss.otf}{BoldFont=cmunsx.otf,
+  \vkr@setfamily\setsansfont\cyrillicfontsf{cmunss.otf}{Ligatures=TeX, BoldFont=cmunsx.otf,
     ItalicFont=cmunsi.otf, BoldItalicFont=cmunso.otf}%
 }{%
-  \vkr@setfamily\setsansfont\cyrillicfontsf{CMU Sans Serif}{}%
+  \vkr@setfamily\setsansfont\cyrillicfontsf{CMU Sans Serif}{Ligatures=TeX}%
 }}}
 
 \IfFontExistsTF{Courier New}{%

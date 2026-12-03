@@ -42,7 +42,7 @@
 | Средство | Назначение | Примечание |
 | --- | --- | --- |
 | [Python](https://www.python.org/) 3.9 и новее | Запуск сценариев каталога [`scripts/`](../../scripts/check_thesis.py) | Сценарии проверки не требуют дополнительных пакетов |
-| PyMuPDF, python-docx | Преобразование PDF в текстовую версию .docx | Устанавливаются командой `pip install -r scripts/requirements.txt` |
+| PyMuPDF, python-docx | Преобразование PDF в текстовую версию .docx (при необходимости) | Устанавливаются командой `pip install -r scripts/requirements.txt` |
 | [Git](https://git-scm.com/) | Хранение истории изменений работы | Личный репозиторий с работой рекомендуется делать закрытым |
 
 ## Шрифты

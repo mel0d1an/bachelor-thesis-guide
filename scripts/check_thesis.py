@@ -249,7 +249,8 @@ def check(root, main, min_pages, min_sources, draft):
                      f"в тексте (строки «Missing character» в {main}.log)")
     if "No hyphenation patterns were loaded for `russian'" in log:
         report.warning("не установлены правила переноса для русского языка: "
-                       "слова не переносятся (tlmgr install hyphen-russian)")
+                       "слова не переносятся (tlmgr install hyphen-russian; если пакет уже "
+                       "установлен, пересобрать форматы: fmtutil-sys --all)")
     # сообщения «detected at line» относятся к служебным блокам (названия
     # многостраничных таблиц) и на вид страницы не влияют
     overfull = [float(v) for v in re.findall(
